@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daenyra's Forest Emergency</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="forest-bg">
+        <div class="sun"></div>
+        <div class="cloud">☁️</div>
+        
+        <div class="trees-container">
+            <span class="tree-back">🌲</span>
+            <span class="tree-back">🌳</span>
+            <span class="tree-back">🌲</span>
+        </div>
+
+        <div class="main-tree">🌳</div>
+
+        <div class="dog-container" id="dog">
+            <div class="dog-body">
+                <div class="ear"></div>
+                <div class="eye"></div>
+                <div class="nose"></div>
+            </div>
+            <div class="leg leg-1"></div>
+            <div class="leg leg-2"></div>
+            <div class="tail"></div>
+        </div>
+        
+        <div class="poop-emoji" id="poop-dog">💩</div>
+
+        <div class="daenyra-container" id="daenyra">
+            <div class="daenyra-name">DAENYRA</div>
+            <div class="head"></div>
+            <div class="char-body"></div>
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+            <div class="leg-g leg-g1"></div>
+            <div class="leg-g leg-g2"></div>
+        </div>
+
+        <div class="poop-emoji" id="poop-daenyra">💩</div>
+    </div>
+
+    <script>
+        const dog = document.getElementById('dog');
+        const poopDog = document.getElementById('poop-dog');
+        const daenyra = document.getElementById('daenyra');
+        const poopDaenyra = document.getElementById('poop-daenyra');
+
+        // Phase 1: Dog sequence
+        setTimeout(() => {
+            dog.style.animationPlayState = 'paused';
+            poopDog.style.display = 'block';
+            poopDog.style.left = (dog.offsetLeft + 10) + 'px'; // Dynamic position para sakto sa likod ng aso
+            
+            setTimeout(() => {
+                dog.style.animationPlayState = 'running';
+                // Move poop slightly out of view after dog leaves
+                setTimeout(() => { poopDog.style.opacity = '0'; }, 2000);
+            }, 1500);
+        }, 3000); 
+
+        // Phase 2: Daenyra sequence (starts after dog sequence)
+        setTimeout(() => {
+            daenyra.style.display = 'block';
+            
+            setTimeout(() => {
+                daenyra.style.animationPlayState = 'paused';
+                poopDaenyra.style.display = 'block';
+                poopDaenyra.style.left = (daenyra.offsetLeft + 20) + 'px';
+                
+                setTimeout(() => {
+                    daenyra.style.animationPlayState = 'running';
+                    setTimeout(() => { 
+                        poopDaenyra.style.opacity = '0'; 
+                        daenyra.style.opacity = '0';
+                    }, 2000);
+                }, 1500);
+            }, 3000); 
+        }, 6000); 
+    </script>
+</body>
+</html>
